@@ -4231,7 +4231,7 @@ html.nightMode-simulated .mobile-sheet-divider {
   <div class="nbme-header-bar">
     <div class="mobile-quiz-header">
       <button type="button" class="mqh-btn" onclick="goHome()">⌂ Home</button>
-      <button type="button" class="mqh-counter" id="mobile-q-counter" onclick="openSidebar()">1 / 1 ▾</button>
+      <button type="button" class="mqh-counter" id="mobile-q-counter" onclick="event.stopPropagation(); openSidebar();">1 / 1 ▾</button>
       <button type="button" class="mqh-btn" id="mobile-quiz-tools-btn" onclick="openMobileQuizTools()">☰ Tools <span class="mqh-flag-dot"></span></button>
     </div>
     <div class="header-left">
@@ -7414,7 +7414,7 @@ function handleDocClick(e) {
   }
   if (isMobileView()) {
     const sidebar = document.getElementById('ex-sidebar');
-    if (sidebar && sidebar.classList.contains('open') && !e.target.closest('#ex-sidebar') && !e.target.closest('#btn-toggle-sidebar')) {
+    if (sidebar && sidebar.classList.contains('open') && !e.target.closest('#ex-sidebar') && !e.target.closest('#btn-toggle-sidebar') && !e.target.closest('#mobile-q-counter')) {
       closeSidebar();
     }
   }
@@ -8926,6 +8926,7 @@ function exitHammerMode() {
 window.addEventListener('keydown', (e) => {
   if (!window.HAMMER_STATE || !HAMMER_STATE.active) return;
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  if (document.querySelector('.mobile-bottom-sheet.open, .nbme-modal[style*="flex"], .blueprint-modal-backdrop.open')) return;
   
   if (e.code === 'Space' || e.key === ' ' || e.key === 'Enter') {
     if (HAMMER_STATE.isAnswered) {
