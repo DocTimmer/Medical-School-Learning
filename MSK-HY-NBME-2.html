@@ -5192,8 +5192,6 @@ function setFlagFromBox() {
   if (!data) return;
   data.qObj.history[data.realIndex].f = !!document.getElementById('mark-box')?.checked;
   saveDB();
-  enhanceMobileMediaAndTables();
-  setupMobileSwipeNav();
   updateSidebar();
 }
 function gotoQuestion(val) {
@@ -6052,6 +6050,8 @@ function renderQuestion() {
     scoreBtnText.textContent = isExamActive ? 'Submit Block' : 'Score Report';
   }
 
+  enhanceMobileMediaAndTables();
+  setupMobileSwipeNav();
   updateSidebar();
 }
 
